@@ -35,6 +35,7 @@ Parâmetros aceitos: `cena` (basica, estresse, detalhes-finos), `modo` (comparac
 node --test                        # testes automáticos (ou: npm test)
 node scripts/gerar-imagens.mjs     # gera os PNGs e o CSV de benchmark em /output (~2–3 min)
 node scripts/gerar-imagens.mjs --sem-benchmark   # só as imagens
+node scripts/gerar-pdf.mjs         # gera docs/*.pdf (capa + imagens) via Edge/Chrome headless
 ```
 
 O script reaproveita **os mesmos módulos de `/src`** da aplicação e grava PNGs com um encoder mínimo próprio (`scripts/png.mjs`, que usa o `zlib` nativo do Node).
@@ -68,6 +69,7 @@ src/app/ui.js               interface (eventos, lupa, desenho com mouse, exporta
 src/app/benchmark.js        medição de tempo (navegador e Node) + CSV
 scripts/gerar-imagens.mjs   gera /output sem navegador
 scripts/png.mjs             encoder PNG mínimo
+scripts/gerar-pdf.mjs       Markdown → HTML com capa → PDF (navegador headless)
 tests/                      testes (node --test)
 docs/                       documento técnico, manual de uso, roteiro da apresentação
 output/                     imagens geradas e benchmark.csv
@@ -83,6 +85,6 @@ output/                     imagens geradas e benchmark.csv
 
 ## Documentação
 
-- [Documento técnico](docs/documento-tecnico.md)
-- [Manual de uso](docs/manual-de-uso.md)
+- [Documento técnico](docs/documento-tecnico.md) — [PDF](docs/documento-tecnico.pdf)
+- [Manual de uso](docs/manual-de-uso.md) — [PDF](docs/manual-de-uso.pdf)
 - [Roteiro da apresentação](docs/roteiro-apresentacao.md)
