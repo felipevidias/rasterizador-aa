@@ -78,4 +78,3 @@ output/                     imagens geradas e benchmark.csv
 
 - [Documento técnico](docs/documento-tecnico.md) — [PDF](docs/documento-tecnico.pdf)
 - [Manual de uso](docs/manual-de-uso.md) — [PDF](docs/manual-de-uso.pdf)
-- [Roteiro da apresentação](docs/roteiro-apresentacao.md)
