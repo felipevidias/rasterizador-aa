@@ -1,0 +1,13 @@
+{
+  "name": "rasterizador-2d-antialiasing",
+  "version": "1.0.0",
+  "description": "Rasterizador 2D com antialiasing (SSAA, amostragem por área e área ponderada) — trabalho de Computação Gráfica (PUC Minas)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "imagens": "node scripts/gerar-imagens.mjs",
+    "serve": "python -m http.server 8000"
+  },
+  "license": "MIT"
+}

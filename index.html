@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Política de segurança de conteúdo: só scripts/estilos do próprio site, nada inline, nada de plugins. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Rasterizador 2D com Antialiasing</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="src/app/ui.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>Rasterizador 2D com Antialiasing</h1>
+    <span class="subtitulo">Computação Gráfica — PUC Minas · rasterização própria, pixel a pixel (sem primitivas do Canvas)</span>
+  </header>
+
+  <div class="layout">
+    <aside class="painel" aria-label="Controles">
+
+      <section class="grupo">
+        <h2>Cena</h2>
+        <label>Cena de exemplo
+          <select id="sel-cena">
+            <option value="basica">Básica (reta + circunferência + polígono)</option>
+            <option value="estresse">Estresse (leque, concêntricas, estrela)</option>
+            <option value="detalhes-finos">Detalhes finos (linhas, círculos, agulhas)</option>
+          </select>
+        </label>
+        <div class="botoes">
+          <button type="button" id="btn-importar">Importar JSON</button>
+          <button type="button" id="btn-exportar-json">Exportar JSON</button>
+          <button type="button" id="btn-limpar" class="perigo">Limpar cena</button>
+        </div>
+        <input type="file" id="arquivo-json" accept="application/json,.json" hidden>
+      </section>
+
+      <section class="grupo">
+        <h2>Resolução</h2>
+        <div class="duas-colunas">
+          <label>Largura <input type="number" id="inp-largura" min="64" max="2048" step="1" value="256"></label>
+          <label>Altura <input type="number" id="inp-altura" min="64" max="2048" step="1" value="256"></label>
+        </div>
+        <div class="botoes pequenos" id="presets-resolucao">
+          <button type="button" data-res="64">64</button>
+          <button type="button" data-res="128">128</button>
+          <button type="button" data-res="256">256</button>
+          <button type="button" data-res="512">512</button>
+          <button type="button" data-res="1024">1024</button>
+        </div>
+      </section>
+
+      <section class="grupo">
+        <h2>Técnica</h2>
+        <label>Antialiasing
+          <select id="sel-tecnica">
+            <option value="sem-aa">Sem AA</option>
+            <option value="ssaa" selected>SSAA (supersampling)</option>
+            <option value="area">Amostragem por área</option>
+            <option value="ponderada">Área ponderada</option>
+            <option value="wu">Wu (retas/círculos)</option>
+          </select>
+        </label>
+        <fieldset id="campos-ssaa">
+          <legend>Parâmetros do SSAA</legend>
+          <label>Fator
+            <select id="sel-fator">
+              <option value="2">2×2 (4 amostras)</option>
+              <option value="3">3×3 (9 amostras)</option>
+              <option value="4" selected>4×4 (16 amostras)</option>
+              <option value="8">8×8 (64 amostras)</option>
+            </select>
+          </label>
+          <label>Padrão de amostras
+            <select id="sel-padrao">
+              <option value="grade" selected>Grade regular (render N× + downsample)</option>
+              <option value="rotacionada">Grade rotacionada (RGSS)</option>
+              <option value="jittered">Jittered (estocástico, semente fixa)</option>
+            </select>
+          </label>
+        </fieldset>
+        <label>Filtro da área ponderada
+          <select id="sel-filtro">
+            <option value="cone" selected>Cone (raio 1 px)</option>
+            <option value="gaussiano">Gaussiano (σ = 0,5 px)</option>
+          </select>
+        </label>
+        <label>Algoritmo de reta (Sem AA / SSAA grade)
+          <select id="sel-reta">
+            <option value="bresenham" selected>Bresenham (inteiro)</option>
+            <option value="dda">DDA</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="grupo">
+        <h2>Visualização</h2>
+        <div class="radio-linha" role="radiogroup" aria-label="Modo de visualização">
+          <label><input type="radio" name="modo" value="unica" checked> Imagem única</label>
+          <label><input type="radio" name="modo" value="comparacao"> Comparação</label>
+        </div>
+        <label>Zoom (vizinho mais próximo): <output id="out-zoom">2×</output>
+          <input type="range" id="inp-zoom" min="1" max="16" step="1" value="2">
+        </label>
+        <label class="check"><input type="checkbox" id="chk-lupa" checked> Lupa (passe o mouse sobre a imagem)</label>
+      </section>
+
+      <section class="grupo">
+        <h2>Desenhar com o mouse</h2>
+        <label>Ferramenta
+          <select id="sel-ferramenta">
+            <option value="nenhuma">Nenhuma (só lupa)</option>
+            <option value="reta">Reta: clique + clique</option>
+            <option value="circunferencia">Circunferência: centro + raio</option>
+            <option value="poligono">Polígono: cliques + duplo-clique</option>
+          </select>
+        </label>
+        <p class="ajuda" id="ajuda-ferramenta">Desenho só na vista "Imagem única". Esc cancela.</p>
+        <div class="duas-colunas">
+          <label>Espessura (px) <input type="number" id="inp-espessura" min="0.25" max="32" step="0.25" value="1"></label>
+          <label>Cor <input type="color" id="inp-cor" value="#000000"></label>
+          <label>Preenchimento <input type="color" id="inp-cor-preench" value="#808080"></label>
+          <div>
+            <label class="check"><input type="checkbox" id="chk-preenchido"> Preenchido</label>
+            <label class="check"><input type="checkbox" id="chk-contorno" checked> Contorno</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="grupo">
+        <h2>Adicionar por coordenadas <small>(0..1, Y para cima)</small></h2>
+        <details>
+          <summary>Reta</summary>
+          <div class="quatro-colunas">
+            <label>x1 <input type="number" id="r-x1" step="0.01" value="0.1"></label>
+            <label>y1 <input type="number" id="r-y1" step="0.01" value="0.1"></label>
+            <label>x2 <input type="number" id="r-x2" step="0.01" value="0.9"></label>
+            <label>y2 <input type="number" id="r-y2" step="0.01" value="0.3"></label>
+          </div>
+          <button type="button" id="btn-add-reta">Adicionar reta</button>
+        </details>
+        <details>
+          <summary>Circunferência</summary>
+          <div class="quatro-colunas">
+            <label>cx <input type="number" id="c-cx" step="0.01" value="0.5"></label>
+            <label>cy <input type="number" id="c-cy" step="0.01" value="0.5"></label>
+            <label>r <input type="number" id="c-r" step="0.01" min="0.001" value="0.2"></label>
+          </div>
+          <button type="button" id="btn-add-circ">Adicionar circunferência</button>
+        </details>
+        <details>
+          <summary>Polígono</summary>
+          <label>Vértices "x,y; x,y; …"
+            <textarea id="p-vertices" rows="3" spellcheck="false">0.2,0.2; 0.8,0.2; 0.5,0.5; 0.8,0.8; 0.2,0.8</textarea>
+          </label>
+          <button type="button" id="btn-add-poli">Adicionar polígono</button>
+        </details>
+        <p class="ajuda">Cor, espessura e preenchimento vêm de "Desenhar com o mouse".</p>
+      </section>
+
+      <section class="grupo">
+        <h2>Primitivas (<span id="qtd-primitivas">0</span>)</h2>
+        <ol id="lista-primitivas" class="lista-primitivas"></ol>
+      </section>
+
+      <section class="grupo">
+        <h2>Exportar imagens</h2>
+        <div class="botoes">
+          <button type="button" id="btn-png">Exportar PNG</button>
+          <button type="button" id="btn-png-todas">Exportar todas as comparações</button>
+        </div>
+      </section>
+
+      <section class="grupo">
+        <h2>Benchmark</h2>
+        <p class="ajuda">Técnicas × resoluções 128/256/512/1024 × fatores SSAA 2/4/8 — média de 5 execuções (cena atual).</p>
+        <div class="botoes">
+          <button type="button" id="btn-benchmark">Rodar benchmark</button>
+          <button type="button" id="btn-cancelar-benchmark" disabled>Cancelar</button>
+          <button type="button" id="btn-csv" disabled>Exportar CSV</button>
+        </div>
+        <progress id="prog-benchmark" max="1" value="0" hidden></progress>
+      </section>
+    </aside>
+
+    <main class="area-principal">
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="vista-unica" class="vista">
+        <div class="vista-unica-conteudo">
+          <figure class="quadro">
+            <div class="moldura" id="moldura-unica"><canvas id="canvas-unico" width="256" height="256"></canvas></div>
+            <figcaption id="info-unica" class="info"></figcaption>
+          </figure>
+          <div class="caixa-lupa">
+            <canvas id="lupa-unica" class="lupa" width="168" height="168"></canvas>
+            <p class="info" id="info-lupa-unica"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="vista-comparacao" class="vista" hidden>
+        <div id="grade-comparacao" class="grade-comparacao"></div>
+      </section>
+
+      <section id="resultado-benchmark" class="vista" hidden>
+        <h2>Resultado do benchmark <small id="benchmark-cena"></small></h2>
+        <div class="tabela-rolavel"><table id="tabela-benchmark"></table></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+cena,configuracao,tecnica,fator,padrao,resolucao,amostras_por_pixel,media_ms,min_ms,max_ms,desvio_ms
+basica,Sem AA,sem-aa,,,128,1,0.070,0.062,0.089,0.010
+basica,SSAA 2x2 grade,ssaa,2,grade,128,4,0.468,0.445,0.498,0.022
+basica,SSAA 4x4 grade,ssaa,4,grade,128,16,0.571,0.526,0.666,0.051
+basica,SSAA 8x8 grade,ssaa,8,grade,128,64,1.566,1.527,1.666,0.051
+basica,SSAA 4x4 rotacionada,ssaa,4,rotacionada,128,16,2.500,2.373,2.805,0.158
+basica,SSAA 4x4 jittered,ssaa,4,jittered,128,16,2.687,2.532,3.014,0.171
+basica,Area,area,,,128,analitica,0.390,0.299,0.540,0.083
+basica,Area ponderada (cone),ponderada,,,128,144,4.135,3.821,4.691,0.298
+basica,Wu,wu,,,128,1,0.104,0.082,0.115,0.012
+basica,Sem AA,sem-aa,,,256,1,0.224,0.203,0.294,0.035
+basica,SSAA 2x2 grade,ssaa,2,grade,256,4,0.849,0.746,0.992,0.111
+basica,SSAA 4x4 grade,ssaa,4,grade,256,16,1.857,1.555,2.725,0.436
+basica,SSAA 8x8 grade,ssaa,8,grade,256,64,5.813,5.389,6.543,0.512
+basica,SSAA 4x4 rotacionada,ssaa,4,rotacionada,256,16,7.017,6.540,8.639,0.814
+basica,SSAA 4x4 jittered,ssaa,4,jittered,256,16,7.388,6.870,7.828,0.386
+basica,Area,area,,,256,analitica,1.148,0.853,1.432,0.242
+basica,Area ponderada (cone),ponderada,,,256,144,14.735,12.503,17.426,1.613
+basica,Wu,wu,,,256,1,0.205,0.170,0.261,0.035
+basica,Sem AA,sem-aa,,,512,1,0.607,0.558,0.681,0.045
+basica,SSAA 2x2 grade,ssaa,2,grade,512,4,2.487,2.435,2.549,0.051
+basica,SSAA 4x4 grade,ssaa,4,grade,512,16,6.226,5.892,7.075,0.449
+basica,SSAA 8x8 grade,ssaa,8,grade,512,64,22.068,19.874,26.552,2.322
+basica,SSAA 4x4 rotacionada,ssaa,4,rotacionada,512,16,19.969,19.820,20.240,0.147
+basica,SSAA 4x4 jittered,ssaa,4,jittered,512,16,22.540,20.638,28.691,3.082
+basica,Area,area,,,512,analitica,3.296,2.862,3.798,0.333
+basica,Area ponderada (cone),ponderada,,,512,144,54.153,49.281,59.924,4.021
+basica,Wu,wu,,,512,1,1.296,0.769,2.300,0.523
+basica,Sem AA,sem-aa,,,1024,1,2.616,2.035,4.752,1.069
+basica,SSAA 2x2 grade,ssaa,2,grade,1024,4,10.246,9.187,12.847,1.409
+basica,SSAA 4x4 grade,ssaa,4,grade,1024,16,25.446,23.446,28.983,2.144
+basica,SSAA 8x8 grade,ssaa,8,grade,1024,64,84.798,82.274,88.537,2.057
+basica,SSAA 4x4 rotacionada,ssaa,4,rotacionada,1024,16,72.330,68.653,78.795,3.517
+basica,SSAA 4x4 jittered,ssaa,4,jittered,1024,16,72.808,69.151,76.721,2.846
+basica,Area,area,,,1024,analitica,8.150,7.630,9.593,0.730
+basica,Area ponderada (cone),ponderada,,,1024,144,197.122,188.973,212.383,8.121
+basica,Wu,wu,,,1024,1,2.990,2.267,4.089,0.705
+estresse,Sem AA,sem-aa,,,128,1,0.418,0.326,0.574,0.093
+estresse,SSAA 2x2 grade,ssaa,2,grade,128,4,1.416,1.168,2.115,0.355
+estresse,SSAA 4x4 grade,ssaa,4,grade,128,16,2.706,2.527,3.070,0.196
+estresse,SSAA 8x8 grade,ssaa,8,grade,128,64,8.477,7.994,9.676,0.624
+estresse,SSAA 4x4 rotacionada,ssaa,4,rotacionada,128,16,8.208,7.748,9.832,0.813
+estresse,SSAA 4x4 jittered,ssaa,4,jittered,128,16,9.153,8.644,9.780,0.396
+estresse,Area,area,,,128,analitica,1.833,1.629,2.011,0.124
+estresse,Area ponderada (cone),ponderada,,,128,144,18.004,16.934,18.748,0.602
+estresse,Wu,wu,,,128,1,0.389,0.317,0.472,0.050
+estresse,Sem AA,sem-aa,,,256,1,0.810,0.678,0.939,0.087
+estresse,SSAA 2x2 grade,ssaa,2,grade,256,4,3.857,3.738,3.955,0.070
+estresse,SSAA 4x4 grade,ssaa,4,grade,256,16,8.931,8.100,10.981,1.082
+estresse,SSAA 8x8 grade,ssaa,8,grade,256,64,29.588,26.491,33.281,2.411
+estresse,SSAA 4x4 rotacionada,ssaa,4,rotacionada,256,16,20.155,19.891,20.448,0.182
+estresse,SSAA 4x4 jittered,ssaa,4,jittered,256,16,22.411,21.957,22.855,0.377
+estresse,Area,area,,,256,analitica,3.669,3.284,4.454,0.454
+estresse,Area ponderada (cone),ponderada,,,256,144,59.576,55.521,69.396,5.015
+estresse,Wu,wu,,,256,1,1.280,1.219,1.326,0.037
+estresse,Sem AA,sem-aa,,,512,1,2.756,2.018,4.621,0.946
+estresse,SSAA 2x2 grade,ssaa,2,grade,512,4,14.033,12.278,18.354,2.198
+estresse,SSAA 4x4 grade,ssaa,4,grade,512,16,30.164,27.317,34.082,2.446
+estresse,SSAA 8x8 grade,ssaa,8,grade,512,64,102.459,99.331,105.844,2.603
+estresse,SSAA 4x4 rotacionada,ssaa,4,rotacionada,512,16,59.712,58.711,60.665,0.821
+estresse,SSAA 4x4 jittered,ssaa,4,jittered,512,16,66.368,64.455,69.545,2.299
+estresse,Area,area,,,512,analitica,9.897,8.505,13.121,1.696
+estresse,Area ponderada (cone),ponderada,,,512,144,234.817,199.236,292.036,41.911
+estresse,Wu,wu,,,512,1,3.657,2.605,4.752,0.688
+estresse,Sem AA,sem-aa,,,1024,1,11.463,8.420,14.546,2.585
+estresse,SSAA 2x2 grade,ssaa,2,grade,1024,4,60.949,44.250,81.902,14.310
+estresse,SSAA 4x4 grade,ssaa,4,grade,1024,16,117.664,109.713,137.226,10.006
+estresse,SSAA 8x8 grade,ssaa,8,grade,1024,64,395.631,380.235,416.678,12.366
+estresse,SSAA 4x4 rotacionada,ssaa,4,rotacionada,1024,16,207.702,198.452,220.266,7.297
+estresse,SSAA 4x4 jittered,ssaa,4,jittered,1024,16,237.407,207.616,289.985,27.705
+estresse,Area,area,,,1024,analitica,26.849,25.491,28.553,1.266
+estresse,Area ponderada (cone),ponderada,,,1024,144,830.155,781.012,882.995,32.843
+estresse,Wu,wu,,,1024,1,9.403,8.028,10.813,1.115
+detalhes-finos,Sem AA,sem-aa,,,128,1,0.324,0.168,0.501,0.130
+detalhes-finos,SSAA 2x2 grade,ssaa,2,grade,128,4,0.853,0.474,1.399,0.338
+detalhes-finos,SSAA 4x4 grade,ssaa,4,grade,128,16,1.044,0.909,1.276,0.125
+detalhes-finos,SSAA 8x8 grade,ssaa,8,grade,128,64,2.298,1.990,2.529,0.198
+detalhes-finos,SSAA 4x4 rotacionada,ssaa,4,rotacionada,128,16,2.644,2.461,3.040,0.211
+detalhes-finos,SSAA 4x4 jittered,ssaa,4,jittered,128,16,3.261,2.788,3.745,0.357
+detalhes-finos,Area,area,,,128,analitica,0.422,0.295,0.554,0.106
+detalhes-finos,Area ponderada (cone),ponderada,,,128,144,3.729,3.585,4.079,0.187
+detalhes-finos,Wu,wu,,,128,1,0.283,0.236,0.441,0.079
+detalhes-finos,Sem AA,sem-aa,,,256,1,0.431,0.335,0.552,0.100
+detalhes-finos,SSAA 2x2 grade,ssaa,2,grade,256,4,1.089,1.003,1.239,0.091
+detalhes-finos,SSAA 4x4 grade,ssaa,4,grade,256,16,2.084,1.747,2.306,0.234
+detalhes-finos,SSAA 8x8 grade,ssaa,8,grade,256,64,7.440,5.135,8.776,1.384
+detalhes-finos,SSAA 4x4 rotacionada,ssaa,4,rotacionada,256,16,8.581,6.271,10.549,1.493
+detalhes-finos,SSAA 4x4 jittered,ssaa,4,jittered,256,16,7.834,6.731,11.826,1.998
+detalhes-finos,Area,area,,,256,analitica,0.687,0.665,0.708,0.018
+detalhes-finos,Area ponderada (cone),ponderada,,,256,144,10.821,9.579,12.671,1.138
+detalhes-finos,Wu,wu,,,256,1,0.640,0.569,0.847,0.104
+detalhes-finos,Sem AA,sem-aa,,,512,1,1.014,0.823,1.381,0.195
+detalhes-finos,SSAA 2x2 grade,ssaa,2,grade,512,4,2.888,2.564,3.295,0.262
+detalhes-finos,SSAA 4x4 grade,ssaa,4,grade,512,16,5.455,5.355,5.551,0.086
+detalhes-finos,SSAA 8x8 grade,ssaa,8,grade,512,64,18.410,16.212,23.955,2.893
+detalhes-finos,SSAA 4x4 rotacionada,ssaa,4,rotacionada,512,16,17.075,16.728,17.730,0.360
+detalhes-finos,SSAA 4x4 jittered,ssaa,4,jittered,512,16,27.577,23.411,33.060,3.615
+detalhes-finos,Area,area,,,512,analitica,2.115,1.825,2.383,0.178
+detalhes-finos,Area ponderada (cone),ponderada,,,512,144,42.562,40.530,46.576,2.228
+detalhes-finos,Wu,wu,,,512,1,1.583,1.121,2.115,0.342
+detalhes-finos,Sem AA,sem-aa,,,1024,1,3.963,2.520,4.963,0.907
+detalhes-finos,SSAA 2x2 grade,ssaa,2,grade,1024,4,12.633,10.805,14.625,1.254
+detalhes-finos,SSAA 4x4 grade,ssaa,4,grade,1024,16,20.409,16.212,23.549,2.384
+detalhes-finos,SSAA 8x8 grade,ssaa,8,grade,1024,64,64.356,55.607,72.013,6.037
+detalhes-finos,SSAA 4x4 rotacionada,ssaa,4,rotacionada,1024,16,50.294,47.966,51.910,1.343
+detalhes-finos,SSAA 4x4 jittered,ssaa,4,jittered,1024,16,53.661,50.018,60.151,3.725
+detalhes-finos,Area,area,,,1024,analitica,5.864,4.961,7.146,0.798
+detalhes-finos,Area ponderada (cone),ponderada,,,1024,144,122.238,120.713,124.733,1.492
+detalhes-finos,Wu,wu,,,1024,1,3.403,2.816,4.568,0.678
