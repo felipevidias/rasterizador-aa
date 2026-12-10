@@ -40,15 +40,6 @@ node scripts/gerar-pdf.mjs         # gera docs/*.pdf (capa + imagens) via Edge/C
 
 O script reaproveita **os mesmos módulos de `/src`** da aplicação e grava PNGs com um encoder mínimo próprio (`scripts/png.mjs`, que usa o `zlib` nativo do Node).
 
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub e envie o conteúdo desta pasta (o `index.html` precisa estar na raiz).
-2. No repositório, vá em **Settings → Pages**.
-3. Em *Build and deployment*, escolha **Source: Deploy from a branch**, branch `main` e pasta `/ (root)`, e salve.
-4. Em 1 ou 2 minutos o site fica disponível em `https://<usuario>.github.io/<repositorio>/`.
-
-O arquivo `.nojekyll` evita que o GitHub Pages processe o site com Jekyll. Todos os caminhos são relativos, então o site funciona dentro de um subdiretório.
-
 ## Estrutura do projeto
 
 ```
